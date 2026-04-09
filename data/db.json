@@ -1,0 +1,843 @@
+{
+  "products": [
+    {
+      "id": "biryani-chicken",
+      "name": "Chicken Biryani Box ssssss",
+      "description": "Aromatic basmati rice layered with tender chicken, infused with traditional spices. Serves 2-3 people.",
+      "price": 65,
+      "originalPrice": 75,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "indian-pakistani",
+      "tags": [
+        "bestseller",
+        "spicy",
+        "halal"
+      ],
+      "inStock": true,
+      "rating": 4.8,
+      "reviewCount": 124,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-09T09:18:40.962Z"
+    },
+    {
+      "id": "biryani-mutton",
+      "name": "Mutton Biryani Box",
+      "description": "Premium mutton biryani with saffron-infused rice and slow-cooked tender meat. Serves 2-3 people.",
+      "price": 85,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "indian-pakistani",
+      "tags": [
+        "premium",
+        "spicy",
+        "halal"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 89,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "kebab-platter",
+      "name": "Mixed Kebab Platter",
+      "description": "Assortment of seekh kebab, shami kebab, and chicken tikka. Served with mint chutney and naan.",
+      "price": 95,
+      "originalPrice": 110,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "indian-pakistani",
+      "tags": [
+        "party",
+        "halal"
+      ],
+      "inStock": true,
+      "rating": 4.7,
+      "reviewCount": 67,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "samosa-dozen",
+      "name": "Samosa Box (12 pcs)",
+      "description": "Crispy golden samosas filled with spiced potatoes and peas. Perfect party snack.",
+      "price": 35,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "snacks",
+      "tags": [
+        "vegetarian",
+        "snack"
+      ],
+      "inStock": true,
+      "rating": 4.6,
+      "reviewCount": 156,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "pakora-mix",
+      "name": "Mixed Pakora Box",
+      "description": "Crispy vegetable fritters including onion bhaji, potato pakora, and spinach pakora.",
+      "price": 30,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "snacks",
+      "tags": [
+        "vegetarian",
+        "snack"
+      ],
+      "inStock": true,
+      "rating": 4.5,
+      "reviewCount": 98,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "gulab-jamun",
+      "name": "Gulab Jamun (12 pcs)",
+      "description": "Soft, melt-in-mouth milk dumplings soaked in rose-flavored sugar syrup.",
+      "price": 45,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "sweets",
+      "tags": [
+        "dessert",
+        "vegetarian"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 203,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "jalebi-fresh",
+      "name": "Fresh Jalebi (500g)",
+      "description": "Crispy, syrup-soaked spiral sweets made fresh daily. Best served warm.",
+      "price": 35,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "sweets",
+      "tags": [
+        "dessert",
+        "vegetarian",
+        "fresh"
+      ],
+      "inStock": true,
+      "rating": 4.7,
+      "reviewCount": 145,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "barfi-assorted",
+      "name": "Assorted Barfi Box",
+      "description": "Premium selection of kaju barfi, pista barfi, and coconut barfi. Gift-ready packaging.",
+      "price": 75,
+      "originalPrice": 85,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "sweets",
+      "tags": [
+        "dessert",
+        "vegetarian",
+        "gift"
+      ],
+      "inStock": true,
+      "rating": 4.8,
+      "reviewCount": 112,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "mithai-box",
+      "name": "Premium Mithai Box",
+      "description": "Luxurious assortment of traditional sweets including ladoo, peda, and halwa.",
+      "price": 120,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "food",
+      "subcategory": "sweets",
+      "tags": [
+        "dessert",
+        "vegetarian",
+        "premium",
+        "gift"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 78,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "gift-set-luxury",
+      "name": "Luxury Gift Set",
+      "description": "Premium gift box featuring artisan chocolates, scented candle, and silk scarf.",
+      "price": 350,
+      "originalPrice": 420,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "gifts",
+      "subcategory": "ready-sets",
+      "tags": [
+        "luxury",
+        "bestseller"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 56,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "gift-set-spa",
+      "name": "Spa & Wellness Set",
+      "description": "Relaxation gift box with bath bombs, body lotion, and aromatherapy oils.",
+      "price": 220,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "gifts",
+      "subcategory": "ready-sets",
+      "tags": [
+        "wellness",
+        "relaxation"
+      ],
+      "inStock": true,
+      "rating": 4.7,
+      "reviewCount": 43,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "gift-set-gourmet",
+      "name": "Gourmet Food Basket",
+      "description": "Curated selection of premium dates, honey, nuts, and artisan chocolates.",
+      "price": 280,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "gifts",
+      "subcategory": "ready-sets",
+      "tags": [
+        "gourmet",
+        "food"
+      ],
+      "inStock": true,
+      "rating": 4.8,
+      "reviewCount": 67,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "gift-set-eid",
+      "name": "Eid Celebration Box",
+      "description": "Festive gift box with traditional sweets, attar, and decorative items.",
+      "price": 195,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "gifts",
+      "subcategory": "ready-sets",
+      "tags": [
+        "eid",
+        "festive",
+        "traditional"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 89,
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "perfume-oud-royal",
+      "name": "Oud Royal EDP",
+      "description": "Rich, luxurious oud fragrance with notes of rose, saffron, and sandalwood. Long-lasting.",
+      "price": 320,
+      "originalPrice": 380,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "perfumes",
+      "tags": [
+        "luxury",
+        "oud",
+        "unisex"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 134,
+      "sizes": [
+        "50ml",
+        "100ml"
+      ],
+      "brand": "Arabian Essence",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "perfume-musk-white",
+      "name": "White Musk Intense",
+      "description": "Clean, fresh musk with floral undertones. Perfect for daily wear.",
+      "price": 180,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "perfumes",
+      "tags": [
+        "fresh",
+        "musk",
+        "unisex"
+      ],
+      "inStock": true,
+      "rating": 4.6,
+      "reviewCount": 98,
+      "sizes": [
+        "50ml",
+        "100ml"
+      ],
+      "brand": "Arabian Essence",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "perfume-amber",
+      "name": "Golden Amber",
+      "description": "Warm, sensual amber fragrance with vanilla and spice notes.",
+      "price": 245,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "perfumes",
+      "tags": [
+        "warm",
+        "amber",
+        "evening"
+      ],
+      "inStock": true,
+      "rating": 4.8,
+      "reviewCount": 76,
+      "sizes": [
+        "50ml",
+        "100ml"
+      ],
+      "brand": "Scent House",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "attar-rose",
+      "name": "Pure Rose Attar",
+      "description": "Traditional concentrated rose oil. Alcohol-free, long-lasting.",
+      "price": 150,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "perfumes",
+      "tags": [
+        "traditional",
+        "attar",
+        "alcohol-free"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 167,
+      "sizes": [
+        "6ml",
+        "12ml"
+      ],
+      "brand": "Heritage Attars",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "honey-sidr",
+      "name": "Sidr Honey (Yemen)",
+      "description": "Premium Yemeni Sidr honey, known for its medicinal properties and rich flavor.",
+      "price": 280,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "honey",
+      "tags": [
+        "premium",
+        "medicinal",
+        "yemeni"
+      ],
+      "inStock": true,
+      "rating": 4.9,
+      "reviewCount": 89,
+      "sizes": [
+        "250g",
+        "500g",
+        "1kg"
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "honey-manuka",
+      "name": "Manuka Honey UMF 15+",
+      "description": "Authentic New Zealand Manuka honey with verified UMF rating.",
+      "price": 220,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "honey",
+      "tags": [
+        "premium",
+        "medicinal",
+        "imported"
+      ],
+      "inStock": true,
+      "rating": 4.8,
+      "reviewCount": 112,
+      "sizes": [
+        "250g",
+        "500g"
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "honey-black-seed",
+      "name": "Black Seed Honey",
+      "description": "Natural honey infused with black seed (nigella sativa). Immune-boosting blend.",
+      "price": 95,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "honey",
+      "tags": [
+        "natural",
+        "wellness"
+      ],
+      "inStock": true,
+      "rating": 4.7,
+      "reviewCount": 145,
+      "sizes": [
+        "250g",
+        "500g"
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "honey-acacia",
+      "name": "Pure Acacia Honey",
+      "description": "Light, delicate acacia honey. Perfect for tea and everyday use.",
+      "price": 65,
+      "images": [
+        "/placeholder.svg?height=400&width=400"
+      ],
+      "category": "accessories",
+      "subcategory": "honey",
+      "tags": [
+        "natural",
+        "mild"
+      ],
+      "inStock": true,
+      "rating": 4.6,
+      "reviewCount": 78,
+      "sizes": [
+        "500g",
+        "1kg"
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    }
+  ],
+  "categories": [
+    {
+      "id": "food",
+      "name": "Food",
+      "slug": "food",
+      "description": "Authentic Indian & Pakistani cuisine delivered fresh to your door",
+      "image": "/placeholder.svg?height=400&width=400",
+      "subcategories": [
+        {
+          "id": "indian-pakistani",
+          "name": "Indian & Pakistani",
+          "slug": "indian-pakistani"
+        },
+        {
+          "id": "sweets",
+          "name": "Sweets & Desserts",
+          "slug": "sweets"
+        },
+        {
+          "id": "snacks",
+          "name": "Snacks",
+          "slug": "snacks"
+        }
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "gifts",
+      "name": "Gifts",
+      "slug": "gifts",
+      "description": "Curated gift sets and customizable gift bags for every occasion",
+      "image": "/placeholder.svg?height=400&width=400",
+      "subcategories": [
+        {
+          "id": "ready-sets",
+          "name": "Ready Gift Sets",
+          "slug": "ready-sets"
+        },
+        {
+          "id": "custom",
+          "name": "Build Your Own",
+          "slug": "custom"
+        }
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories",
+      "slug": "accessories",
+      "description": "Premium perfumes, natural honey, and lifestyle essentials",
+      "image": "/placeholder.svg?height=400&width=400",
+      "subcategories": [
+        {
+          "id": "perfumes",
+          "name": "Perfumes",
+          "slug": "perfumes"
+        },
+        {
+          "id": "honey",
+          "name": "Honey",
+          "slug": "honey"
+        },
+        {
+          "id": "lifestyle",
+          "name": "Lifestyle",
+          "slug": "lifestyle"
+        }
+      ],
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    }
+  ],
+  "giftItems": [
+    {
+      "id": "choc-truffle-box",
+      "name": "Truffle Box (6pc)",
+      "price": 45,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "chocolates",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "choc-pralines",
+      "name": "Belgian Pralines",
+      "price": 55,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "chocolates",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "choc-dates",
+      "name": "Chocolate Dates",
+      "price": 40,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "chocolates",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "candle-vanilla",
+      "name": "Vanilla Candle",
+      "price": 35,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "candles",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "candle-oud",
+      "name": "Oud Candle",
+      "price": 50,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "candles",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "candle-rose",
+      "name": "Rose Candle",
+      "price": 38,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "candles",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "skin-hand-cream",
+      "name": "Luxury Hand Cream",
+      "price": 28,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "skincare",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "skin-lip-balm",
+      "name": "Organic Lip Balm Set",
+      "price": 22,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "skincare",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "skin-face-mask",
+      "name": "Sheet Mask Pack (5)",
+      "price": 35,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "skincare",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "skin-body-butter",
+      "name": "Shea Body Butter",
+      "price": 42,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "skincare",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "acc-silk-scarf",
+      "name": "Silk Scarf",
+      "price": 85,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "accessories",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "acc-keychain",
+      "name": "Luxury Keychain",
+      "price": 25,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "accessories",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "acc-wallet",
+      "name": "Card Wallet",
+      "price": 65,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "accessories",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "food-dates-premium",
+      "name": "Premium Dates Box",
+      "price": 48,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "food",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "food-nuts-mix",
+      "name": "Mixed Nuts Jar",
+      "price": 38,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "food",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "food-tea-set",
+      "name": "Artisan Tea Collection",
+      "price": 55,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "food",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "food-honey-mini",
+      "name": "Mini Honey Jar",
+      "price": 28,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "food",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "bath-bomb-set",
+      "name": "Bath Bomb Set (4)",
+      "price": 32,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "bath",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "bath-soap-luxury",
+      "name": "Luxury Soap Bar",
+      "price": 18,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "bath",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    },
+    {
+      "id": "bath-oil",
+      "name": "Massage Oil",
+      "price": 45,
+      "image": "/placeholder.svg?height=200&width=200",
+      "category": "bath",
+      "createdAt": "2026-04-08T10:13:49.989Z",
+      "updatedAt": "2026-04-08T10:13:49.989Z"
+    }
+  ],
+  "giftItemCategories": [
+    {
+      "id": "chocolates",
+      "name": "Chocolates"
+    },
+    {
+      "id": "candles",
+      "name": "Candles"
+    },
+    {
+      "id": "skincare",
+      "name": "Skincare"
+    },
+    {
+      "id": "accessories",
+      "name": "Accessories"
+    },
+    {
+      "id": "food",
+      "name": "Food & Treats"
+    },
+    {
+      "id": "bath",
+      "name": "Bath & Body"
+    }
+  ],
+  "orders": [
+    {
+      "id": "ORD-001",
+      "customerName": "Ahmed Khan",
+      "customerEmail": "ahmed@example.com",
+      "customerPhone": "+971501234567",
+      "shippingAddress": "123 Dubai Marina, Dubai, UAE",
+      "items": [
+        {
+          "productId": "biryani-chicken",
+          "name": "Chicken Biryani Box",
+          "quantity": 2,
+          "price": 65
+        }
+      ],
+      "subtotal": 130,
+      "shipping": 15,
+      "total": 145,
+      "status": "delivered",
+      "paymentStatus": "paid",
+      "createdAt": "2024-01-15T10:30:00Z",
+      "updatedAt": "2024-01-15T10:30:00Z"
+    },
+    {
+      "id": "ORD-002",
+      "customerName": "Fatima Ali",
+      "customerEmail": "fatima@example.com",
+      "customerPhone": "+971502345678",
+      "shippingAddress": "456 JLT, Dubai, UAE",
+      "items": [
+        {
+          "productId": "gift-set-luxury",
+          "name": "Luxury Gift Set",
+          "quantity": 1,
+          "price": 350
+        }
+      ],
+      "subtotal": 350,
+      "shipping": 0,
+      "total": 350,
+      "status": "processing",
+      "paymentStatus": "paid",
+      "createdAt": "2024-01-16T14:20:00Z",
+      "updatedAt": "2024-01-16T14:20:00Z"
+    },
+    {
+      "id": "ORD-003",
+      "customerName": "Omar Hassan",
+      "customerEmail": "omar@example.com",
+      "customerPhone": "+971503456789",
+      "shippingAddress": "789 Downtown, Dubai, UAE",
+      "items": [
+        {
+          "productId": "perfume-oud-royal",
+          "name": "Oud Royal EDP",
+          "quantity": 1,
+          "price": 320
+        },
+        {
+          "productId": "honey-sidr",
+          "name": "Sidr Honey (Yemen)",
+          "quantity": 1,
+          "price": 280
+        }
+      ],
+      "subtotal": 600,
+      "shipping": 0,
+      "total": 600,
+      "status": "pending",
+      "paymentStatus": "pending",
+      "createdAt": "2024-01-17T09:15:00Z",
+      "updatedAt": "2024-01-17T09:15:00Z"
+    }
+  ],
+  "settings": {
+    "storeName": "Hadiya Store",
+    "currency": "AED",
+    "freeShippingThreshold": 200,
+    "defaultShipping": 15,
+    "store_name": "HIbyK"
+  }
+}
