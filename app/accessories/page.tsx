@@ -20,19 +20,22 @@ interface AccessoriesPageProps {
 
 export default async function AccessoriesPage({ searchParams }: AccessoriesPageProps) {
   const params = await searchParams
-  const category = getCategoryBySlug('accessories')!
-  
+
+  const category = await getCategoryBySlug('accessories')
+
+  if (!category) {
+    throw new Error('Category not found')
+  }
+
   let products = params.subcategory
     ? await getProductsBySubcategory('accessories', params.subcategory)
     : await getProductsByCategory('accessories')
 
-  // Filter by price
   if (params.price) {
     const [min, max] = params.price.split('-').map(Number)
     products = products.filter((p) => p.price >= min && p.price <= max)
   }
 
-  // Sort
   if (params.sort) {
     switch (params.sort) {
       case 'price-asc':
@@ -49,14 +52,12 @@ export default async function AccessoriesPage({ searchParams }: AccessoriesPageP
 
   return (
     <div className="container mx-auto px-4 py-8">
-      {/* Header */}
       <div className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold">{category.name}</h1>
         <p className="mt-2 text-muted-foreground">{category.description}</p>
       </div>
 
       <div className="flex gap-8">
-        {/* Sidebar Filters (Desktop) */}
         <Suspense fallback={null}>
           <ProductFiltersSidebar
             subcategories={category.subcategories}
@@ -64,7 +65,6 @@ export default async function AccessoriesPage({ searchParams }: AccessoriesPageP
           />
         </Suspense>
 
-        {/* Main Content */}
         <div className="flex-1">
           <Suspense fallback={null}>
             <ProductFilters

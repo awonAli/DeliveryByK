@@ -1,10 +1,17 @@
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
-import { X, ChevronRight } from 'lucide-react'
-import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle } from '@/components/ui/sheet'
+import { ChevronRight } from 'lucide-react'
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+} from '@/components/ui/sheet'
 import { Button } from '@/components/ui/button'
-import { categories } from '@/lib/data/categories'
+import type { Category } from '@/lib/data/types'
 
 interface MobileNavProps {
   isOpen: boolean
@@ -12,6 +19,25 @@ interface MobileNavProps {
 }
 
 export function MobileNav({ isOpen, onClose }: MobileNavProps) {
+  const [categories, setCategories] = useState<Category[]>([])
+  const [loading, setLoading] = useState(true)
+
+  useEffect(() => {
+    const fetchCategories = async () => {
+      try {
+        const res = await fetch('/api/categories')
+        const data = await res.json()
+        setCategories(data)
+      } catch (err) {
+        console.error('Failed to load categories', err)
+      } finally {
+        setLoading(false)
+      }
+    }
+
+    fetchCategories()
+  }, [])
+
   return (
     <Sheet open={isOpen} onOpenChange={onClose}>
       <SheetContent side="left" className="w-full sm:max-w-sm p-0">
@@ -23,47 +49,49 @@ export function MobileNav({ isOpen, onClose }: MobileNavProps) {
         </SheetHeader>
 
         <nav className="flex flex-col">
-          {categories.map((category) => (
-            <div key={category.id} className="border-b">
-              <Link
-                href={`/${category.slug}`}
-                onClick={onClose}
-                className="flex items-center justify-between p-4 hover:bg-accent transition-colors"
-              >
-                <div>
-                  <span className="font-medium">{category.name}</span>
-                  <p className="text-sm text-muted-foreground mt-0.5">
-                    {category.description.slice(0, 50)}...
-                  </p>
-                </div>
-                <ChevronRight className="h-5 w-5 text-muted-foreground" />
-              </Link>
-
-              {category.subcategories && (
-                <div className="bg-accent/50 px-4 pb-3">
-                  <div className="flex flex-wrap gap-2">
-                    {category.subcategories.map((sub) => (
-                      <Link
-                        key={sub.id}
-                        href={`/${category.slug}?subcategory=${sub.slug}`}
-                        onClick={onClose}
-                        className="text-sm px-3 py-1.5 rounded-full border bg-background hover:bg-accent transition-colors"
-                      >
-                        {sub.name}
-                      </Link>
-                    ))}
-                  </div>
-                </div>
-              )}
+          {loading ? (
+            <div className="p-4 text-sm text-muted-foreground">
+              Loading...
             </div>
-          ))}
+          ) : (
+            categories.map((category) => (
+              <div key={category.id} className="border-b">
+                <Link
+                  href={`/${category.slug}`}
+                  onClick={onClose}
+                  className="flex items-center justify-between p-4 hover:bg-accent transition-colors"
+                >
+                  <div>
+                    <span className="font-medium">{category.name}</span>
+                    <p className="text-sm text-muted-foreground mt-0.5">
+                      {category.description?.slice(0, 50)}...
+                    </p>
+                  </div>
+                  <ChevronRight className="h-5 w-5 text-muted-foreground" />
+                </Link>
+
+                {category.subcategories && (
+                  <div className="bg-accent/50 px-4 pb-3">
+                    <div className="flex flex-wrap gap-2">
+                      {category.subcategories.map((sub) => (
+                        <Link
+                          key={sub.id}
+                          href={`/${category.slug}?subcategory=${sub.slug}`}
+                          onClick={onClose}
+                          className="text-sm px-3 py-1.5 rounded-full border bg-background hover:bg-accent transition-colors"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            ))
+          )}
 
           <div className="p-4 space-y-3">
-            <Link
-              href="/gifts/build"
-              onClick={onClose}
-              className="block w-full"
-            >
+            <Link href="/gifts/build" onClick={onClose} className="block w-full">
               <Button className="w-full" size="lg">
                 Build Your Gift Bag
               </Button>

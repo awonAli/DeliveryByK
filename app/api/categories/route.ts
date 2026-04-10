@@ -1,12 +1,15 @@
+// app/api/categories/route.ts
 import { NextResponse } from 'next/server'
-import { getCategoriesFromDb } from '@/lib/data/db-helpers'
+import { getAllCategories } from '@/lib/db.categories.mysql'
 
 export async function GET() {
   try {
-    const categories = getCategoriesFromDb()
+    const categories = await getAllCategories()
     return NextResponse.json(categories)
-  } catch (error) {
-    console.error('Error fetching categories:', error)
-    return NextResponse.json({ error: 'Failed to fetch categories' }, { status: 500 })
+  } catch (err) {
+    return NextResponse.json(
+      { error: 'Failed to load categories' },
+      { status: 500 }
+    )
   }
 }
