@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getProductById, updateProduct, deleteProduct } from '@/lib/db'
+import { getProductById, updateProduct, deleteProduct } from '@/lib/db.products.mysql'
 
 export async function GET(
   request: Request,
@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const product = getProductById(id)
+    const product = await getProductById(id)
     
     if (!product) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 })
@@ -27,7 +27,7 @@ export async function PUT(
   try {
     const { id } = await params
     const body = await request.json()
-    const product = updateProduct(id, body)
+    const product = await updateProduct(id, body)
     
     if (!product) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 })
@@ -46,7 +46,7 @@ export async function DELETE(
 ) {
   try {
     const { id } = await params
-    const success = deleteProduct(id)
+    const success = await deleteProduct(id)
     
     if (!success) {
       return NextResponse.json({ error: 'Product not found' }, { status: 404 })

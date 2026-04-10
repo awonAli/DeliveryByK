@@ -1,9 +1,9 @@
 import { NextResponse } from 'next/server'
-import { getAllCategories, createCategory } from '@/lib/db'
+import { getAllCategories, createCategory } from '@/lib/db.categories.mysql'
 
 export async function GET() {
   try {
-    const categories = getAllCategories()
+    const categories = await getAllCategories()
     return NextResponse.json(categories)
   } catch (error) {
     console.error('Error fetching categories:', error)
@@ -14,7 +14,7 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const body = await request.json()
-    const category = createCategory(body)
+    const category = await createCategory(body)
     return NextResponse.json(category, { status: 201 })
   } catch (error) {
     console.error('Error creating category:', error)

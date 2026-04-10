@@ -1,18 +1,18 @@
 import { NextResponse } from 'next/server'
-import { getGiftItemById, updateGiftItem, deleteGiftItem } from '@/lib/db'
+import { getGiftItemById, updateGiftItem, deleteGiftItem } from '@/lib/db.gift-items.mysql'
 
 export async function GET(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: { id: string } }
 ) {
   try {
-    const { id } = await params
-    const item = getGiftItemById(id)
-    
+    const { id } = await context.params
+    const item = await getGiftItemById(id)
+
     if (!item) {
       return NextResponse.json({ error: 'Gift item not found' }, { status: 404 })
     }
-    
+
     return NextResponse.json(item)
   } catch (error) {
     console.error('Error fetching gift item:', error)
@@ -22,17 +22,19 @@ export async function GET(
 
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: { id: string } }
 ) {
   try {
-    const { id } = await params
+    console.log('Updating gift item with ID:', context.params.id)
+    const { id } = await context.params
     const body = await request.json()
-    const item = updateGiftItem(id, body)
-    
+
+    const item = await updateGiftItem(id, body)
+
     if (!item) {
       return NextResponse.json({ error: 'Gift item not found' }, { status: 404 })
     }
-    
+
     return NextResponse.json(item)
   } catch (error) {
     console.error('Error updating gift item:', error)
@@ -42,16 +44,16 @@ export async function PUT(
 
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  context: { params: { id: string } }
 ) {
   try {
-    const { id } = await params
-    const success = deleteGiftItem(id)
-    
+    const { id } = context.params
+    const success = await deleteGiftItem(id)
+
     if (!success) {
       return NextResponse.json({ error: 'Gift item not found' }, { status: 404 })
     }
-    
+
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Error deleting gift item:', error)

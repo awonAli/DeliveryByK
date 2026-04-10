@@ -1,0 +1,73 @@
+-- MySQL migration script for DeliveryByK
+-- Run this to create all tables needed for the app
+
+CREATE TABLE IF NOT EXISTS products (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  nameAr VARCHAR(255),
+  description TEXT NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  originalPrice DECIMAL(10,2),
+  images JSON,
+  category VARCHAR(64) NOT NULL,
+  subcategory VARCHAR(64),
+  tags JSON,
+  inStock TINYINT(1) DEFAULT 1,
+  rating DECIMAL(3,2),
+  reviewCount INT DEFAULT 0,
+  sizes JSON,
+  brand VARCHAR(128),
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS categories (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  slug VARCHAR(255) NOT NULL,
+  description TEXT,
+  image VARCHAR(255),
+  subcategories JSON,
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS giftItems (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL,
+  price DECIMAL(10,2) NOT NULL,
+  image VARCHAR(255),
+  category VARCHAR(64) NOT NULL,
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS giftItemCategories (
+  id VARCHAR(64) PRIMARY KEY,
+  name VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS orders (
+  id VARCHAR(64) PRIMARY KEY,
+  customerName VARCHAR(255) NOT NULL,
+  customerEmail VARCHAR(255) NOT NULL,
+  customerPhone VARCHAR(32),
+  shippingAddress TEXT NOT NULL,
+  items JSON NOT NULL,
+  subtotal DECIMAL(10,2) NOT NULL,
+  shipping DECIMAL(10,2) NOT NULL,
+  total DECIMAL(10,2) NOT NULL,
+  status ENUM('pending','processing','shipped','delivered','cancelled') NOT NULL,
+  paymentStatus ENUM('pending','paid','refunded') NOT NULL,
+  notes TEXT,
+  createdAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updatedAt DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS settings (
+  id INT PRIMARY KEY DEFAULT 1,
+  storeName VARCHAR(255) NOT NULL,
+  currency VARCHAR(8) NOT NULL,
+  freeShippingThreshold DECIMAL(10,2) NOT NULL,
+  defaultShipping DECIMAL(10,2) NOT NULL
+);

@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getCategoryById, updateCategory, deleteCategory, getAllProducts } from '@/lib/db'
+import { getCategoryById, updateCategory, deleteCategory } from '@/lib/db.categories.mysql'
 
 export async function GET(
   request: Request,
@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const category = getCategoryById(id)
+    const category = await getCategoryById(id)
     
     if (!category) {
       return NextResponse.json({ error: 'Category not found' }, { status: 404 })
@@ -27,7 +27,7 @@ export async function PUT(
   try {
     const { id } = await params
     const body = await request.json()
-    const category = updateCategory(id, body)
+    const category = await updateCategory(id, body)
     
     if (!category) {
       return NextResponse.json({ error: 'Category not found' }, { status: 404 })
@@ -47,23 +47,11 @@ export async function DELETE(
   try {
     const { id } = await params
     
-    // Check if category has products
-    const products = getAllProducts()
-    const hasProducts = products.some(p => p.category === id)
-    
-    if (hasProducts) {
-      return NextResponse.json(
-        { error: 'Cannot delete category with existing products' },
-        { status: 400 }
-      )
-    }
-    
-    const success = deleteCategory(id)
-    
+    // TODO: Optionally check for products referencing this category in MySQL
+    const success = await deleteCategory(id)
     if (!success) {
       return NextResponse.json({ error: 'Category not found' }, { status: 404 })
     }
-    
     return NextResponse.json({ success: true })
   } catch (error) {
     console.error('Error deleting category:', error)

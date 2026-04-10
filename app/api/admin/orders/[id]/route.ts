@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getOrderById, updateOrder } from '@/lib/db'
+import { getOrderById, updateOrder } from '@/lib/db.orders.mysql'
 
 export async function GET(
   request: Request,
@@ -7,7 +7,7 @@ export async function GET(
 ) {
   try {
     const { id } = await params
-    const order = getOrderById(id)
+    const order = await getOrderById(id)
     
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 })
@@ -27,7 +27,7 @@ export async function PUT(
   try {
     const { id } = await params
     const body = await request.json()
-    const order = updateOrder(id, body)
+    const order = await updateOrder(id, body)
     
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 })
@@ -47,7 +47,7 @@ export async function PATCH(
   try {
     const { id } = await params
     const body = await request.json()
-    const order = updateOrder(id, body)
+    const order = await updateOrder(id, body)
     
     if (!order) {
       return NextResponse.json({ error: 'Order not found' }, { status: 404 })
