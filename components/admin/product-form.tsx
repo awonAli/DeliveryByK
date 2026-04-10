@@ -58,24 +58,50 @@ export function ProductForm({ initialData, isEditing = false }: ProductFormProps
   const [newSize, setNewSize] = useState('')
   const [newImage, setNewImage] = useState('')
 
-  const [formData, setFormData] = useState<ProductFormData>({
-    name: '',
-    nameAr: '',
-    description: '',
-    price: 0,
-    originalPrice: undefined,
-    images: [],
-    category: '',
-    subcategory: '',
-    tags: [],
-    inStock: true,
-    rating: undefined,
-    reviewCount: 0,
-    sizes: [],
-    brand: '',
-    ...initialData,
-  })
+  // Helper to parse JSON fields if needed
+  function parseMaybeJsonArray(val: any) {
+   
+    if (Array.isArray(val)) {
+      // If it's an array of strings, return as is
+      if (val.every((v) => typeof v === 'string')) return val
+      // If it's an array with a single string that looks like a JSON array, parse it
+      if (val.length === 1 && typeof val[0] === 'string') {
+        try {
+          const parsed = JSON.parse(val[0])
+          if (Array.isArray(parsed)) return parsed
+        } catch {}
+      }
+      return val
+    }
+    if (typeof val === 'string') {
+      try {
+        const parsed = JSON.parse(val)
+        return Array.isArray(parsed) ? parsed : [val]
+      } catch {
+        return [val]
+      }
+    }
+    return []
+  }
 
+  const [formData, setFormData] = useState<ProductFormData>({
+  id: initialData?.id,
+  name: initialData?.name || '',
+  nameAr: initialData?.nameAr || '',
+  description: initialData?.description || '',
+  price: Number(initialData?.price) || 0,
+  originalPrice: initialData?.originalPrice ?? undefined,
+  images: parseMaybeJsonArray(initialData?.images),
+  category: initialData?.category || '',
+  subcategory: initialData?.subcategory || '',
+  tags: parseMaybeJsonArray(initialData?.tags),
+  inStock: Boolean(initialData?.inStock),
+  rating: initialData?.rating ?? undefined,
+  reviewCount: Number(initialData?.reviewCount) || 0,
+  sizes: parseMaybeJsonArray(initialData?.sizes),
+  brand: initialData?.brand || '',
+})
+  console.log('Initialized form data:', formData)
   useEffect(() => {
     fetch('/api/admin/categories')
       .then((res) => res.json())
@@ -95,10 +121,18 @@ export function ProductForm({ initialData, isEditing = false }: ProductFormProps
         : '/api/admin/products'
       const method = isEditing ? 'PUT' : 'POST'
 
+      // Convert arrays to JSON strings for SQLite TEXT columns
+      const payload = {
+        ...formData,
+        images: JSON.stringify(formData.images),
+        tags: JSON.stringify(formData.tags),
+        sizes: JSON.stringify(formData.sizes),
+      }
+
       const res = await fetch(url, {
         method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(formData),
+        body: JSON.stringify(payload),
       })
 
       if (res.ok) {
@@ -154,7 +188,7 @@ export function ProductForm({ initialData, isEditing = false }: ProductFormProps
       images: formData.images.filter((i) => i !== image),
     })
   }
-
+  console.log('Rendering form with data:', formData)
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       <div className="flex items-center gap-4">
@@ -443,7 +477,13 @@ export function ProductForm({ initialData, isEditing = false }: ProductFormProps
                 </Select>
               </div>
 
-              {selectedCategory?.subcategories && selectedCategory.subcategories.length > 0 && (
+              {selectedCategory?.subcategories && Array.isArray(
+                typeof selectedCategory.subcategories === 'string'
+                  ? (() => { try { return JSON.parse(selectedCategory.subcategories) } catch { return [] } })()
+                  : selectedCategory.subcategories
+              ) && (typeof selectedCategory.subcategories === 'string'
+                ? JSON.parse(selectedCategory.subcategories).length > 0
+                : selectedCategory.subcategories.length > 0) && (
                 <div className="space-y-2">
                   <Label>Subcategory</Label>
                   <Select
@@ -456,7 +496,10 @@ export function ProductForm({ initialData, isEditing = false }: ProductFormProps
                       <SelectValue placeholder="Select subcategory" />
                     </SelectTrigger>
                     <SelectContent>
-                      {selectedCategory.subcategories.map((sub) => (
+                      {(typeof selectedCategory.subcategories === 'string'
+                        ? JSON.parse(selectedCategory.subcategories)
+                        : selectedCategory.subcategories
+                      ).map((sub: any) => (
                         <SelectItem key={sub.id} value={sub.slug}>
                           {sub.name}
                         </SelectItem>

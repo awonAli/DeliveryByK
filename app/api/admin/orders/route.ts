@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getAllOrders, createOrder } from '@/lib/db'
+import { getAllOrders, createOrder } from '@/lib/db_temp'
 
 export async function GET(request: Request) {
   try {

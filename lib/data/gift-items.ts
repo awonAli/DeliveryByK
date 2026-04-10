@@ -43,7 +43,7 @@ export async function getGiftItemsFromDb(): Promise<GiftItem[]> {
     const res = await fetch('/api/gift-items')
     return res.json()
   }
-  const { getAllGiftItems } = await import('@/lib/db')
+  const { getAllGiftItems } = await import('@/lib/db_temp')
   return getAllGiftItems() as GiftItem[]
 }
 
@@ -52,6 +52,6 @@ export async function getGiftItemCategoriesFromDb(): Promise<{ id: string; name:
     const res = await fetch('/api/gift-items?type=categories')
     return res.json()
   }
-  const { getGiftItemCategories } = await import('@/lib/db')
+  const { getGiftItemCategories } = await import('@/lib/db_temp')
   return getGiftItemCategories()
 }

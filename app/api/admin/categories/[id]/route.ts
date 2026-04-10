@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getCategoryById, updateCategory, deleteCategory, getAllProducts } from '@/lib/db'
+import { getCategoryById, updateCategory, deleteCategory, getAllProducts } from '@/lib/db_temp'
 
 export async function GET(
   request: Request,

@@ -19,13 +19,13 @@ export function ProductGallery({ images, productName }: ProductGalleryProps) {
   const goToNext = () => {
     setCurrentIndex((prev) => (prev === images.length - 1 ? 0 : prev + 1))
   }
-
+  console.log('Current Index:', images.length)
   return (
     <div className="space-y-4">
       {/* Main Image */}
       <div className="relative aspect-square bg-muted rounded-lg overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center text-muted-foreground">
-          Product Image
+          <img src={images[currentIndex]} alt={productName} />
         </div>
 
         {images.length > 1 && (

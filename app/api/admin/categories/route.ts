@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getAllCategories, createCategory } from '@/lib/db'
+import { getAllCategories, createCategory } from '@/lib/db_temp'
 
 export async function GET() {
   try {

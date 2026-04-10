@@ -9,7 +9,7 @@ import {
   type Product,
   type Category,
   type GiftItem
-} from '@/lib/db'
+} from '@/lib/db_temp'
 
 // Re-export types
 export type { Product, Category, GiftItem }

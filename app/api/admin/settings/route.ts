@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getSettings, updateSettings } from '@/lib/db'
+import { getSettings, updateSettings } from '@/lib/db_temp'
 
 export async function GET() {
   try {

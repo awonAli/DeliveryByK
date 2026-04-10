@@ -57,6 +57,6 @@ export async function getCategoriesFromDb(): Promise<Category[]> {
     const res = await fetch('/api/categories')
     return res.json()
   }
-  const { getAllCategories } = await import('@/lib/db')
+  const { getAllCategories } = await import('@/lib/db_temp')
   return getAllCategories() as Category[]
 }

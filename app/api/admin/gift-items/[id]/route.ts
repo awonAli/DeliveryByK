@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getGiftItemById, updateGiftItem, deleteGiftItem } from '@/lib/db'
+import { getGiftItemById, updateGiftItem, deleteGiftItem } from '@/lib/db_temp'
 
 export async function GET(
   request: Request,
