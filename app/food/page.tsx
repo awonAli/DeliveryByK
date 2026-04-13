@@ -20,8 +20,8 @@ interface FoodPageProps {
 
 export default async function FoodPage({ searchParams }: FoodPageProps) {
   const params = await searchParams
-  const category = getCategoryBySlug('food')!
-  
+  const category = await getCategoryBySlug('food');
+ 
   let products = params.subcategory
     ? await getProductsBySubcategory('food', params.subcategory)
     : await getProductsByCategory('food')
@@ -46,7 +46,7 @@ export default async function FoodPage({ searchParams }: FoodPageProps) {
         break
     }
   }
-
+  
   return (
     <div className="container mx-auto px-4 py-8">
       {/* Header */}

@@ -18,7 +18,6 @@ export async function getAllCategories(): Promise<Category[]> {
     const [rows] = await pool.query<RowDataPacket[]>(
       'SELECT * FROM categories'
     )
-    console.log('Fetched categories from MySQL:', rows)
     return rows.map(row => {
       let subcategories = (row as any).subcategories
       if (typeof subcategories === 'string') {
@@ -97,7 +96,6 @@ export async function createCategory(category: Omit<Category, 'id' | 'createdAt'
 
 export async function updateCategory(id: string, updates: Partial<Category>): Promise<Category | null> {
   const existing = await getCategoryById(id)
-  console.log('Existing category before update:', existing)
   if (!existing) return null
   const now = new Date()
   const mysqlDate = now.toISOString().slice(0, 19).replace('T', ' ')

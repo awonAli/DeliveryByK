@@ -1,4 +1,5 @@
 import pool from './mysql'
+import { RowDataPacket } from 'mysql2/promise'
 
 export interface GiftItem {
   id: string
@@ -56,4 +57,38 @@ export async function updateGiftItem(id: string, data: Partial<Omit<GiftItem, 'i
 export async function deleteGiftItem(id: string): Promise<boolean> {
   const [result]: any = await pool.query('DELETE FROM giftitems WHERE id = ?', [id])
   return result.affectedRows > 0
+}
+function parseGiftItem(row: any): GiftItem {
+  return {
+    id: row.id,
+    name: row.name,
+    category: row.category,
+    image: row.image,
+    price: row.price,
+  }
+}
+export async function getGiftItemsByCategory(category: string): Promise<GiftItem[]> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT id, name, category, image, price
+     FROM giftitems
+     WHERE category = ?`,
+    [category]
+  )
+
+  return rows.map(parseGiftItem)
+}
+
+export async function getGiftItemCategories(): Promise<Array<{ id: string; name: string }>> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `
+    SELECT DISTINCT 
+      category AS id,
+      category AS name
+    FROM giftitems
+    WHERE category IS NOT NULL AND category != ''
+    ORDER BY category ASC
+    `
+  )
+
+  return rows as Array<{ id: string; name: string }>
 }

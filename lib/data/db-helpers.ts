@@ -1,73 +1,66 @@
 import { 
-  getAllProducts, 
-  getProductById, 
-  getProductsByCategory, 
-  getAllCategories, 
-  getCategoryById,
-  getAllGiftItems,
+
+  getGiftItemsByCategory,
+  getGiftItems,
   getGiftItemCategories,
-  type Product,
-  type Category,
+ 
   type GiftItem
-} from '@/lib/db'
+} from '@/lib/db.gift-items.mysql'
 
-// Re-export types
-export type { Product, Category, GiftItem }
+import { type Category, } from '@/lib/db.categories.mysql'
 
-// Product helpers
-export function getProductsFromDb(): Product[] {
-  return getAllProducts()
+//products
+import {
+  getAllProducts,
+  getProductById,
+  type Product
+} from '@/lib/db.products.mysql'
+
+// Re-export type
+export type { Product ,GiftItem ,Category}
+// ✅ Product helpers (NOW ASYNC)
+
+export async function getProductsFromDb(): Promise<Product[]> {
+  return await getAllProducts()
 }
 
-export function getProductByIdFromDb(id: string): Product | undefined {
-  return getProductById(id)
+export async function getProductByIdFromDb(id: string): Promise<Product | null> {
+  return await getProductById(id)
 }
 
-export function getProductsByCategoryFromDb(category: string): Product[] {
-  return getProductsByCategory(category)
+export async function getProductsByCategoryFromDb(category: string): Promise<Product[]> {
+  const products = await getAllProducts()
+  return products.filter(p => p.category === category)
 }
 
-export function getFeaturedProductsFromDb(): Product[] {
-  const products = getAllProducts()
+export async function getFeaturedProductsFromDb(): Promise<Product[]> {
+  const products = await getAllProducts()
+
   return products
     .filter(p => p.tags.includes('bestseller') || (p.rating && p.rating >= 4.8))
     .slice(0, 8)
 }
 
-export function getRelatedProductsFromDb(productId: string, limit = 4): Product[] {
-  const product = getProductById(productId)
+export async function getRelatedProductsFromDb(productId: string, limit = 4): Promise<Product[]> {
+  const product = await getProductById(productId)
   if (!product) return []
-  
-  const products = getAllProducts()
+
+  const products = await getAllProducts()
+
   return products
     .filter(p => p.id !== productId && p.category === product.category)
     .slice(0, limit)
 }
 
 // Category helpers
-export function getCategoriesFromDb(): Category[] {
-  return getAllCategories()
+export async function getGiftItemsFromDb(): Promise<GiftItem[]> {
+  return await getGiftItems()
 }
 
-export function getCategoryBySlugFromDb(slug: string): Category | undefined {
-  const categories = getAllCategories()
-  return categories.find(c => c.slug === slug)
+export async function getGiftItemsByCategoryFromDb(category: string): Promise<GiftItem[]> {
+  return await getGiftItemsByCategory(category)
 }
 
-export function getCategoryByIdFromDb(id: string): Category | undefined {
-  return getCategoryById(id)
-}
-
-// Gift item helpers
-export function getGiftItemsFromDb(): GiftItem[] {
-  return getAllGiftItems()
-}
-
-export function getGiftItemsByCategoryFromDb(category: string): GiftItem[] {
-  const items = getAllGiftItems()
-  return items.filter(item => item.category === category)
-}
-
-export function getGiftItemCategoriesFromDb(): Array<{ id: string; name: string }> {
-  return getGiftItemCategories()
+export async function getGiftItemCategoriesFromDb(): Promise<Array<{ id: string; name: string }>> {
+  return await getGiftItemCategories()
 }

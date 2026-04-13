@@ -21,7 +21,6 @@ export default function CartPage() {
       .then((data) => setFeaturedProducts(data))
       .catch(console.error)
   }, [])
-
   const hasItems = items.length > 0 || giftBags.length > 0
 
   if (!hasItems) {

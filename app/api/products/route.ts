@@ -1,9 +1,17 @@
+// app/api/products/route.ts
+
 import { NextResponse } from 'next/server'
-import { getProductsFromDb, getProductsByCategoryFromDb, getFeaturedProductsFromDb, getRelatedProductsFromDb } from '@/lib/data/db-helpers'
+import {
+  getProductsFromDb,
+  getProductsByCategoryFromDb,
+  getFeaturedProductsFromDb,
+  getRelatedProductsFromDb
+} from '@/lib/data/db-helpers'
 
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url)
+
     const category = searchParams.get('category')
     const subcategory = searchParams.get('subcategory')
     const featured = searchParams.get('featured')
@@ -13,21 +21,32 @@ export async function GET(request: Request) {
     let products
 
     if (featured === 'true') {
-      products = getFeaturedProductsFromDb()
+      products = await getFeaturedProductsFromDb()
+
     } else if (related) {
-      products = getRelatedProductsFromDb(related, limit ? parseInt(limit) : 4)
+      products = await getRelatedProductsFromDb(
+        related,
+        limit ? parseInt(limit) : 4
+      )
+
     } else if (category) {
-      products = getProductsByCategoryFromDb(category)
+      products = await getProductsByCategoryFromDb(category)
+
       if (subcategory) {
         products = products.filter(p => p.subcategory === subcategory)
       }
+
     } else {
-      products = getProductsFromDb()
+      products = await getProductsFromDb()
     }
 
     return NextResponse.json(products)
+
   } catch (error) {
     console.error('Error fetching products:', error)
-    return NextResponse.json({ error: 'Failed to fetch products' }, { status: 500 })
+    return NextResponse.json(
+      { error: 'Failed to fetch products' },
+      { status: 500 }
+    )
   }
 }

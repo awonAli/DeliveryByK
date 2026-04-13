@@ -1,28 +1,23 @@
 import { NextResponse } from 'next/server'
-import { getGiftItemsFromDb, getGiftItemsByCategoryFromDb, getGiftItemCategoriesFromDb } from '@/lib/data/db-helpers'
+import { getGiftItems,getGiftItemsByCategory,getGiftItemCategories} from '@/lib/data/gift-items'
 
 export async function GET(request: Request) {
+  const { searchParams } = new URL(request.url)
+
+  const type = searchParams.get('type')
+  const category = searchParams.get('category')
+
   try {
-    const { searchParams } = new URL(request.url)
-    const category = searchParams.get('category')
-    const categoriesOnly = searchParams.get('categories')
-
-    if (categoriesOnly === 'true') {
-      const categories = getGiftItemCategoriesFromDb()
-      return NextResponse.json(categories)
+    if (type === 'categories') {
+      return NextResponse.json(await getGiftItemCategories())
     }
-
-    let giftItems
 
     if (category) {
-      giftItems = getGiftItemsByCategoryFromDb(category)
-    } else {
-      giftItems = getGiftItemsFromDb()
+      return NextResponse.json(await getGiftItemsByCategory(category))
     }
 
-    return NextResponse.json(giftItems)
+    return NextResponse.json(await getGiftItems())
   } catch (error) {
-    console.error('Error fetching gift items:', error)
-    return NextResponse.json({ error: 'Failed to fetch gift items' }, { status: 500 })
+    return NextResponse.json({ error: 'Failed to fetch' }, { status: 500 })
   }
 }

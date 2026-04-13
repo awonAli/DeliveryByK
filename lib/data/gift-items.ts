@@ -1,57 +1,94 @@
-import { GiftItem } from './types'
+import { pool } from '@/lib/mysql'
+import { RowDataPacket } from 'mysql2/promise'
 
-// Gift item categories - relatively stable, can be hardcoded for client
-export const giftItemCategories = [
-  { id: 'toys', name: 'Toys' },
-  { id: 'treats', name: 'Treats' },
-  { id: 'accessories', name: 'Accessories' },
-  { id: 'grooming', name: 'Grooming' },
-]
-
-// Static gift items for client-side use
-// These are used in the gift builder which is a client component
-export const giftItems: GiftItem[] = [
-  // Toys
-  { id: 'gi-1', name: 'Rope Toy', price: 15, image: '/placeholder.svg?height=100&width=100', category: 'toys' },
-  { id: 'gi-2', name: 'Squeaky Ball', price: 12, image: '/placeholder.svg?height=100&width=100', category: 'toys' },
-  { id: 'gi-3', name: 'Plush Bone', price: 18, image: '/placeholder.svg?height=100&width=100', category: 'toys' },
-  { id: 'gi-4', name: 'Fetch Stick', price: 14, image: '/placeholder.svg?height=100&width=100', category: 'toys' },
-  // Treats
-  { id: 'gi-5', name: 'Training Treats', price: 20, image: '/placeholder.svg?height=100&width=100', category: 'treats' },
-  { id: 'gi-6', name: 'Dental Chews', price: 25, image: '/placeholder.svg?height=100&width=100', category: 'treats' },
-  { id: 'gi-7', name: 'Natural Biscuits', price: 18, image: '/placeholder.svg?height=100&width=100', category: 'treats' },
-  { id: 'gi-8', name: 'Jerky Strips', price: 22, image: '/placeholder.svg?height=100&width=100', category: 'treats' },
-  // Accessories
-  { id: 'gi-9', name: 'Bandana', price: 15, image: '/placeholder.svg?height=100&width=100', category: 'accessories' },
-  { id: 'gi-10', name: 'Bow Tie', price: 12, image: '/placeholder.svg?height=100&width=100', category: 'accessories' },
-  { id: 'gi-11', name: 'ID Tag', price: 20, image: '/placeholder.svg?height=100&width=100', category: 'accessories' },
-  { id: 'gi-12', name: 'Mini Collar', price: 25, image: '/placeholder.svg?height=100&width=100', category: 'accessories' },
-  // Grooming
-  { id: 'gi-13', name: 'Mini Brush', price: 18, image: '/placeholder.svg?height=100&width=100', category: 'grooming' },
-  { id: 'gi-14', name: 'Paw Balm', price: 22, image: '/placeholder.svg?height=100&width=100', category: 'grooming' },
-  { id: 'gi-15', name: 'Pet Shampoo', price: 28, image: '/placeholder.svg?height=100&width=100', category: 'grooming' },
-  { id: 'gi-16', name: 'Nail Clipper', price: 16, image: '/placeholder.svg?height=100&width=100', category: 'grooming' },
-]
-
-export function getGiftItemsByCategory(categoryId: string): GiftItem[] {
-  return giftItems.filter((item) => item.category === categoryId)
+export interface GiftItem {
+  id: string
+  name: string
+  price: number
+  image: string | null
+  category: string
 }
 
-// Async version that fetches from database (for server components)
-export async function getGiftItemsFromDb(): Promise<GiftItem[]> {
-  if (typeof window !== 'undefined') {
-    const res = await fetch('/api/gift-items')
-    return res.json()
+export async function getGiftItems(category?: string): Promise<GiftItem[]> {
+  let query = 'SELECT * FROM giftitems'
+  const params: any[] = []
+  if (category) {
+    query += ' WHERE category = ?'
+    params.push(category)
   }
-  const { getAllGiftItems } = await import('@/lib/db')
-  return getAllGiftItems() as GiftItem[]
+  const [rows] = await pool.query(query, params)
+  return (rows as any[]).map((row) => ({
+    ...row,
+    image: row.image || null,
+  }))
 }
 
-export async function getGiftItemCategoriesFromDb(): Promise<{ id: string; name: string }[]> {
-  if (typeof window !== 'undefined') {
-    const res = await fetch('/api/gift-items?type=categories')
-    return res.json()
+export async function getGiftItemById(id: string): Promise<GiftItem | null> {
+  const [rows] = await pool.query('SELECT * FROM giftitems WHERE id = ?', [id])
+  const item = (rows as any[])[0]
+  return item ? { ...item, image: item.image || null } : null
+}
+
+export async function createGiftItem(data: Omit<GiftItem, 'id'>): Promise<GiftItem> {
+  const id = crypto.randomUUID()
+  await pool.query(
+    'INSERT INTO giftitems (id, name, price, image, category) VALUES (?, ?, ?, ?, ?)',
+    [id, data.name, data.price, data.image || null, data.category]
+  )
+  return { id, ...data }
+}
+
+export async function updateGiftItem(id: string, data: Partial<Omit<GiftItem, 'id'>>): Promise<GiftItem | null> {
+  const item = await getGiftItemById(id)
+  if (!item) return null
+  await pool.query(
+    'UPDATE giftitems SET name = ?, price = ?, image = ?, category = ? WHERE id = ?',
+    [
+      data.name ?? item.name,
+      data.price ?? item.price,
+      data.image ?? item.image,
+      data.category ?? item.category,
+      id,
+    ]
+  )
+  return { ...item, ...data }
+}
+
+export async function deleteGiftItem(id: string): Promise<boolean> {
+  const [result]: any = await pool.query('DELETE FROM giftitems WHERE id = ?', [id])
+  return result.affectedRows > 0
+}
+function parseGiftItem(row: any): GiftItem {
+  return {
+    id: row.id,
+    name: row.name,
+    category: row.category,
+    image: row.image,
+    price: row.price,
   }
-  const { getGiftItemCategories } = await import('@/lib/db')
-  return getGiftItemCategories()
+}
+export async function getGiftItemsByCategory(category: string): Promise<GiftItem[]> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `SELECT id, name, category, image, price
+     FROM giftitems
+     WHERE category = ?`,
+    [category]
+  )
+
+  return rows.map(parseGiftItem)
+}
+// ✅ FINAL FUNCTION
+export async function getGiftItemCategories(): Promise<Array<{ id: string; name: string }>> {
+  const [rows] = await pool.query<RowDataPacket[]>(
+    `
+    SELECT DISTINCT 
+      category AS id,
+      category AS name
+    FROM giftitems
+    WHERE category IS NOT NULL AND category != ''
+    ORDER BY category ASC
+    `
+  )
+
+  return rows as Array<{ id: string; name: string }>
 }

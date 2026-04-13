@@ -38,7 +38,7 @@ Please confirm availability and delivery details.`
 }
 
 export function getWhatsAppUrl(items: CartItem[], total: number): string {
-  const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '971000000000'
+  const phoneNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '971541892725'
   const message = buildWhatsAppMessage(items, total)
   return `https://wa.me/${phoneNumber}?text=${message}`
 }

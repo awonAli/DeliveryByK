@@ -7,6 +7,7 @@ import { formatPrice } from '@/lib/utils/cart'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
 import { useCart } from '@/components/cart/cart-provider'
+import { ProductGallery } from '@/components/product/product-gallery'
 
 interface ProductCardProps {
   product: Product
@@ -14,18 +15,20 @@ interface ProductCardProps {
 
 export function ProductCard({ product }: ProductCardProps) {
   const { addItem } = useCart()
-
   const discount = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : 0
-
   return (
     <div className="group relative flex flex-col overflow-hidden rounded-lg border bg-card hover:shadow-md transition-shadow">
       {/* Image */}
+      
       <Link href={`/product/${product.id}`} className="relative aspect-square bg-muted">
         {discount > 0 && (
           <Badge className="absolute top-2 left-2 z-10">-{discount}%</Badge>
         )}
+       
+          <img src={product.images[0]} alt={product.name} />
+     
         {product.tags.includes('bestseller') && (
           <Badge variant="secondary" className="absolute top-2 right-2 z-10">
             Bestseller

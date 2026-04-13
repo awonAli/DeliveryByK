@@ -1,5 +1,8 @@
 import { NextResponse } from 'next/server'
-import { getProductByIdFromDb, getRelatedProductsFromDb } from '@/lib/data/db-helpers'
+import {
+  getProductByIdFromDb,
+  getRelatedProductsFromDb
+} from '@/lib/data/db-helpers'
 
 export async function GET(
   request: Request,
@@ -10,20 +13,34 @@ export async function GET(
     const { searchParams } = new URL(request.url)
     const includeRelated = searchParams.get('related')
 
-    const product = getProductByIdFromDb(id)
+    // ✅ FIX: await here
+    const product = await getProductByIdFromDb(id)
 
     if (!product) {
-      return NextResponse.json({ error: 'Product not found' }, { status: 404 })
+      return NextResponse.json(
+        { error: 'Product not found' },
+        { status: 404 }
+      )
     }
 
     if (includeRelated === 'true') {
-      const relatedProducts = getRelatedProductsFromDb(id)
-      return NextResponse.json({ product, relatedProducts })
+      // ✅ FIX: await here
+      const relatedProducts = await getRelatedProductsFromDb(id)
+
+      return NextResponse.json({
+        product,
+        relatedProducts
+      })
     }
 
     return NextResponse.json(product)
+
   } catch (error) {
     console.error('Error fetching product:', error)
-    return NextResponse.json({ error: 'Failed to fetch product' }, { status: 500 })
+
+    return NextResponse.json(
+      { error: 'Failed to fetch product' },
+      { status: 500 }
+    )
   }
 }

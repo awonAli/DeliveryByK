@@ -25,7 +25,6 @@ export async function PUT(
   context: { params: { id: string } }
 ) {
   try {
-    console.log('Updating gift item with ID:', context.params.id)
     const { id } = await context.params
     const body = await request.json()
 

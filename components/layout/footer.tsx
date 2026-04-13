@@ -17,7 +17,7 @@ const footerLinks = {
 }
 
 export function Footer() {
-  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '971000000000'
+  const whatsappNumber = process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '971541892725'
 
   return (
     <footer className="border-t bg-background">
